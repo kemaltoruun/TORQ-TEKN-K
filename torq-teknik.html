@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TORQ TEKNİK – Endüstriyel Mutfak Servisi</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #F47F00;
+    --orange-light: #FF9A1A;
+    --orange-dark: #C96500;
+    --silver: #C0C0C0;
+    --silver-light: #E8E8E8;
+    --dark: #1A1A1A;
+    --mid: #2E2E2E;
+    --text: #3A3A3A;
+    --white: #FFFFFF;
+    --off-white: #F8F8F6;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 68px;
+    background: rgba(26,26,26,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--orange);
+  }
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 1.5rem;
+    color: var(--white); letter-spacing: .06em;
+  }
+  .nav-logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    color: var(--silver-light); text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: .95rem; letter-spacing: .08em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta {
+    background: var(--orange);
+    color: var(--white) !important;
+    padding: .4rem 1.2rem;
+    border-radius: 3px;
+    transition: background .2s !important;
+  }
+  .nav-cta:hover { background: var(--orange-dark) !important; color: var(--white) !important; }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    background: var(--dark);
+    overflow: hidden;
+    padding-top: 68px;
+  }
+  .hero-bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(244,127,0,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244,127,0,.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: .7;
+  }
+  .hero-bg-glow {
+    position: absolute;
+    right: -10%; top: 50%; transform: translateY(-50%);
+    width: 55vw; height: 55vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,127,0,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-diag {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 0; height: 0;
+    border-left: 35vw solid transparent;
+    border-bottom: 40vh solid rgba(244,127,0,.06);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 5vw;
+    max-width: 760px;
+    animation: fadeUp .8s ease both;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--orange);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: .78rem; letter-spacing: .16em;
+    text-transform: uppercase;
+    padding: .28rem .85rem;
+    border-radius: 2px;
+    margin-bottom: 1.4rem;
+  }
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(3.2rem, 7vw, 6rem);
+    line-height: .95;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    margin-bottom: 1.2rem;
+  }
+  .hero-title .accent { color: var(--orange); }
+  .hero-title .silver {
+    background: linear-gradient(135deg, #fff 30%, #aaa 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    color: rgba(255,255,255,.65);
+    font-size: 1.1rem; font-weight: 400; line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 2.4rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--orange);
+    color: var(--white);
+    padding: .85rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1rem; letter-spacing: .08em;
+    text-transform: uppercase;
+    transition: background .2s, transform .15s;
+    display: inline-flex; align-items: center; gap: .5rem;
+  }
+  .btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); }
+  .btn-outline {
+    border: 2px solid rgba(255,255,255,.3);
+    color: var(--white);
+    padding: .85rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1rem; letter-spacing: .08em;
+    text-transform: uppercase;
+    transition: border-color .2s, transform .15s;
+  }
+  .btn-outline:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+
+  .hero-stats {
+    position: absolute; bottom: 3rem; right: 5vw; z-index: 2;
+    display: flex; gap: 2.5rem;
+    animation: fadeUp .9s .3s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 2.4rem;
+    color: var(--orange); line-height: 1;
+  }
+  .stat-label {
+    font-size: .72rem; font-weight: 600;
+    color: rgba(255,255,255,.45);
+    letter-spacing: .12em; text-transform: uppercase;
+    margin-top: .2rem;
+  }
+
+  /* ─── ORANGE STRIP ─── */
+  .strip {
+    background: var(--orange);
+    padding: .9rem 5vw;
+    display: flex; align-items: center; justify-content: center; gap: 3rem;
+    overflow: hidden;
+  }
+  .strip-item {
+    display: flex; align-items: center; gap: .55rem;
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: .9rem; letter-spacing: .06em;
+    text-transform: uppercase; white-space: nowrap;
+  }
+  .strip-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.5); }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 6rem 5vw; }
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: .78rem; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--orange);
+    margin-bottom: .7rem;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: clamp(2rem, 4vw, 3.2rem);
+    text-transform: uppercase; color: var(--dark);
+    line-height: 1.05; letter-spacing: .02em;
+  }
+  .section-title span { color: var(--orange); }
+  .divider {
+    width: 60px; height: 4px;
+    background: var(--orange);
+    margin: 1.2rem 0 2rem;
+    border-radius: 2px;
+  }
+
+  /* ─── HIZMETLER ─── */
+  #hizmetler { background: var(--white); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .service-card {
+    background: var(--off-white);
+    border: 1.5px solid #E5E5E5;
+    border-radius: 6px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .25s, transform .2s, box-shadow .2s;
+  }
+  .service-card:hover {
+    border-color: var(--orange);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 36px rgba(244,127,0,.12);
+  }
+  .service-card.featured {
+    background: var(--dark);
+    border-color: var(--orange);
+    grid-column: span 2;
+  }
+  .service-card.featured .service-title,
+  .service-card.featured .service-desc,
+  .service-card.featured .service-list li { color: var(--white); }
+  .service-card.featured .service-list li::before { color: var(--orange); }
+  .service-tag {
+    display: inline-block;
+    background: var(--orange);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: .7rem; letter-spacing: .14em;
+    text-transform: uppercase; padding: .2rem .6rem; border-radius: 2px;
+    margin-bottom: 1rem;
+  }
+  .service-icon {
+    font-size: 2.4rem; margin-bottom: .8rem;
+    display: block;
+  }
+  .service-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: 1.35rem;
+    text-transform: uppercase; color: var(--dark);
+    margin-bottom: .6rem; letter-spacing: .03em;
+  }
+  .service-desc {
+    font-size: .9rem; color: #666; line-height: 1.65;
+    margin-bottom: 1rem;
+  }
+  .service-list { list-style: none; }
+  .service-list li {
+    font-size: .87rem; color: #555; padding: .25rem 0;
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .service-list li::before { content: "▸"; color: var(--orange); font-size: .8rem; }
+
+  /* ─── MARKALAR ─── */
+  #markalar { background: var(--off-white); }
+  .brands-note {
+    font-size: .95rem; color: #777; line-height: 1.6; max-width: 520px;
+    margin-bottom: 2.5rem;
+  }
+  .brands-grid {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    margin-top: 1rem;
+  }
+  .brand-chip {
+    background: var(--white);
+    border: 1.5px solid #E5E5E5;
+    border-radius: 5px;
+    padding: .65rem 1.4rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: .95rem; letter-spacing: .06em;
+    color: var(--dark);
+    transition: border-color .2s, color .2s;
+  }
+  .brand-chip:hover { border-color: var(--orange); color: var(--orange); }
+
+  /* ─── NEDEN BİZ ─── */
+  #neden { background: var(--dark); }
+  #neden .section-title { color: var(--white); }
+  #neden .section-label { color: var(--orange-light); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .why-card {
+    border-left: 3px solid var(--orange);
+    padding: 1.5rem 1.5rem 1.5rem 1.8rem;
+    background: rgba(255,255,255,.04);
+    border-radius: 0 6px 6px 0;
+    transition: background .2s;
+  }
+  .why-card:hover { background: rgba(244,127,0,.08); }
+  .why-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 2rem; color: var(--orange);
+    line-height: 1; margin-bottom: .4rem;
+  }
+  .why-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1.05rem;
+    text-transform: uppercase; letter-spacing: .06em;
+    color: var(--white); margin-bottom: .5rem;
+  }
+  .why-desc { font-size: .87rem; color: rgba(255,255,255,.5); line-height: 1.65; }
+
+  /* ─── SERVİS SÜRECİ ─── */
+  #surec { background: var(--white); }
+  .process-steps {
+    display: flex;
+    gap: 0;
+    margin-top: 3rem;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 2.2rem; left: calc(10% + 2rem); right: calc(10% + 2rem);
+    height: 2px;
+    background: linear-gradient(90deg, var(--orange), var(--orange-light));
+    z-index: 0;
+  }
+  .step {
+    flex: 1; text-align: center; padding: 0 1rem;
+    position: relative; z-index: 1;
+  }
+  .step-circle {
+    width: 4.4rem; height: 4.4rem; border-radius: 50%;
+    background: var(--orange);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    box-shadow: 0 4px 16px rgba(244,127,0,.4);
+  }
+  .step-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: 1rem;
+    text-transform: uppercase; letter-spacing: .05em;
+    color: var(--dark); margin-bottom: .4rem;
+  }
+  .step-desc { font-size: .82rem; color: #777; line-height: 1.6; }
+
+  /* ─── İLETİŞİM ─── */
+  #iletisim {
+    background: linear-gradient(135deg, var(--dark) 55%, #2a1200 100%);
+    position: relative; overflow: hidden;
+  }
+  #iletisim::before {
+    content: '';
+    position: absolute; top: -50%; right: -10%;
+    width: 60vw; height: 100vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,127,0,.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  #iletisim .section-title { color: var(--white); }
+  #iletisim .section-label { color: var(--orange-light); }
+  .contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem; margin-top: 3rem; position: relative; z-index: 1;
+  }
+  .contact-info-block { display: flex; flex-direction: column; gap: 1.8rem; }
+  .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+  .contact-icon {
+    width: 3rem; height: 3rem; border-radius: 6px;
+    background: var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .contact-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: .75rem; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--orange-light);
+    margin-bottom: .2rem;
+  }
+  .contact-value {
+    font-size: 1rem; color: var(--white); font-weight: 500; line-height: 1.5;
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-input, .form-textarea {
+    background: rgba(255,255,255,.07);
+    border: 1.5px solid rgba(255,255,255,.15);
+    border-radius: 4px;
+    padding: .85rem 1rem;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: .9rem;
+    outline: none;
+    transition: border-color .2s;
+    width: 100%;
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,.3); }
+  .form-input:focus, .form-textarea:focus { border-color: var(--orange); }
+  .form-textarea { resize: vertical; min-height: 110px; }
+  .form-submit {
+    background: var(--orange);
+    color: var(--white);
+    border: none; border-radius: 4px;
+    padding: .9rem 2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1rem; letter-spacing: .08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+    align-self: flex-start;
+  }
+  .form-submit:hover { background: var(--orange-dark); transform: translateY(-2px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #111;
+    padding: 2rem 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+    border-top: 2px solid var(--orange);
+  }
+  .footer-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 1.3rem; color: var(--white);
+    letter-spacing: .06em;
+  }
+  .footer-logo span { color: var(--orange); }
+  .footer-copy {
+    font-size: .8rem; color: rgba(255,255,255,.35);
+    text-align: center; flex: 1;
+  }
+  .footer-phone {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1rem; color: var(--orange);
+    letter-spacing: .04em;
+    text-decoration: none;
+  }
+
+  /* ─── FLOATING CTA ─── */
+  .float-cta {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+    background: var(--orange);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: .9rem; letter-spacing: .08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: .85rem 1.5rem;
+    border-radius: 50px;
+    box-shadow: 0 6px 24px rgba(244,127,0,.5);
+    display: flex; align-items: center; gap: .5rem;
+    animation: pulse 2.5s infinite;
+    transition: transform .15s;
+  }
+  .float-cta:hover { transform: scale(1.05); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 6px 24px rgba(244,127,0,.5); }
+    50%       { box-shadow: 0 6px 36px rgba(244,127,0,.85); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-stats { position: static; margin-top: 3rem; justify-content: flex-start; }
+    #hero { flex-direction: column; padding-bottom: 4rem; }
+    .service-card.featured { grid-column: span 1; }
+    .contact-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .process-steps { flex-direction: column; gap: 2rem; }
+    .process-steps::before { display: none; }
+    .strip { gap: 1.5rem; flex-wrap: wrap; justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">TOR<span>Q</span> TEKNİK</div>
+  <div class="nav-links">
+    <a href="#hizmetler">Hizmetler</a>
+    <a href="#markalar">Markalar</a>
+    <a href="#neden">Neden Biz</a>
+    <a href="#surec">Süreç</a>
+    <a href="#iletisim" class="nav-cta">Servis Çağır</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-bg-glow"></div>
+  <div class="hero-diag"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Endüstriyel Mutfak Servisi</div>
+    <h1 class="hero-title">
+      <span class="silver">Endüstriyel</span><br>
+      <span class="silver">Mutfak</span><br>
+      <span class="accent">Uzmanı</span>
+    </h1>
+    <p class="hero-sub">
+      Bulaşık makinelerinden fritözlere, tüm endüstriyel mutfak ekipmanlarınız için hızlı, güvenilir ve garanti kapsamlı teknik servis hizmeti.
+    </p>
+    <div class="hero-actions">
+      <a href="tel:+905XXXXXXXXX" class="btn-primary">📞 Hemen Ara</a>
+      <a href="#hizmetler" class="btn-outline">Hizmetleri Gör</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Tamamlanan Servis</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Yıl Deneyim</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">24s</div>
+      <div class="stat-label">Yanıt Süresi</div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-item">⚙ Yerinde Onarım</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">🔧 Parça Garantisi</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">📋 Periyodik Bakım</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">🏨 Otel & Restoran</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">⚡ Acil Servis</div>
+</div>
+
+<!-- HİZMETLER -->
+<section id="hizmetler">
+  <div class="section-label">— Neler Yapıyoruz</div>
+  <h2 class="section-title">Servis <span>Hizmetleri</span></h2>
+  <div class="divider"></div>
+  <div class="services-grid">
+
+    <div class="service-card featured">
+      <div class="service-tag">⭐ Ana Uzmanlık</div>
+      <span class="service-icon">🍽️</span>
+      <div class="service-title">Endüstriyel Bulaşık Makinesi Servisi</div>
+      <p class="service-desc">Restoranlar, oteller, hastaneler ve toplu yemek işletmelerinin vazgeçilmezi olan tünel, kapak tipi ve sepet sistemli bulaşık makinelerinde uzman servis.</p>
+      <ul class="service-list">
+        <li>Arıza tespiti ve onarım</li>
+        <li>Pompa, rezistans ve termostat değişimi</li>
+        <li>Yıkama kolları ve filtre temizliği</li>
+        <li>Periyodik bakım & kireç giderme</li>
+        <li>Yazılım & elektronik kart tamiri</li>
+        <li>Önleyici bakım sözleşmeleri</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">🍟</span>
+      <div class="service-title">Fritöz Servisi</div>
+      <p class="service-desc">Endüstriyel fritözlerde termostat, rezistans ve elektronik arızalar dahil tüm bakım-onarım hizmetleri.</p>
+      <ul class="service-list">
+        <li>Termostat değişimi</li>
+        <li>Rezistans onarımı</li>
+        <li>Genel temizlik & bakım</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">🔥</span>
+      <div class="service-title">Diğer Ekipmanlar</div>
+      <p class="service-desc">Endüstriyel mutfağınızdaki tüm diğer ekipmanlar için kapsamlı teknik destek sağlıyoruz.</p>
+      <ul class="service-list">
+        <li>Konveksiyonlu fırınlar</li>
+        <li>Benmari & ısıtma üniteleri</li>
+        <li>Soğutma ve soğuk depo</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">📋</span>
+      <div class="service-title">Periyodik Bakım Sözleşmesi</div>
+      <p class="service-desc">Ekipmanlarınızın ömrünü uzatmak ve beklenmedik arızaları önlemek için düzenli bakım paketleri.</p>
+      <ul class="service-list">
+        <li>Yıllık/altı aylık bakım planı</li>
+        <li>Öncelikli servis hakkı</li>
+        <li>Bakım raporu & takip</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- MARKALAR -->
+<section id="markalar">
+  <div class="section-label">— Servis Verilen Markalar</div>
+  <h2 class="section-title">Tüm Büyük <span>Markalara</span> Servis</h2>
+  <div class="divider"></div>
+  <p class="brands-note">Piyasadaki tüm önde gelen endüstriyel mutfak ekipmanı markalarına yetkili olmayan bağımsız servis hizmeti sunuyoruz. Markanız listede yoksa bizi arayın.</p>
+  <div class="brands-grid">
+    <div class="brand-chip">İnoksan</div>
+    <div class="brand-chip">Öztiryakiler</div>
+    <div class="brand-chip">Empero</div>
+    <div class="brand-chip">İzti</div>
+    <div class="brand-chip">Electrolux</div>
+    <div class="brand-chip">Maksan</div>
+    <div class="brand-chip">Inflow</div>
+    <div class="brand-chip">+ Diğerleri</div>
+  </div>
+</section>
+
+<!-- NEDEN BİZ -->
+<section id="neden">
+  <div class="section-label">— Farkımız Ne</div>
+  <h2 class="section-title">Neden <span>TORQ Teknik</span></h2>
+  <div class="divider"></div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <div class="why-title">Uzmanlaşmış Ekip</div>
+      <p class="why-desc">Sadece endüstriyel mutfak ekipmanlarına odaklı, yılların deneyimine sahip teknik kadro.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <div class="why-title">Hızlı Müdahale</div>
+      <p class="why-desc">Arıza bildiriminizden itibaren en kısa sürede yerinde servis. İşletmenizin durma süresini minimize ediyoruz.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <div class="why-title">Orijinal Parça</div>
+      <p class="why-desc">Kullandığımız yedek parçalar orijinal ya da orijinal eşdeğeri kalitede olup işçilik garantisi kapsamındadır.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <div class="why-title">Şeffaf Fiyatlandırma</div>
+      <p class="why-desc">İşe başlamadan önce onaylı maliyet tahmini. Sürpriz ek ücret yok, şeffaf fatura.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">05</div>
+      <div class="why-title">Tüm Markalar</div>
+      <p class="why-desc">Piyasadaki tüm önde gelen markaların ekipmanlarına servis veriyoruz, marka kısıtlaması olmaksızın.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">06</div>
+      <div class="why-title">İşçilik Garantisi</div>
+      <p class="why-desc">Gerçekleştirilen tüm onarımlara ve değiştirilen parçalara işçilik garantisi veriyoruz.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVİS SÜRECİ -->
+<section id="surec">
+  <div class="section-label">— Nasıl Çalışıyoruz</div>
+  <h2 class="section-title">Servis <span>Sürecimiz</span></h2>
+  <div class="divider"></div>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-circle">1</div>
+      <div class="step-title">Arıza Bildirimi</div>
+      <p class="step-desc">Telefon veya WhatsApp ile bize ulaşın, sorununuzu kısaca anlatın.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle">2</div>
+      <div class="step-title">Yerinde Tespit</div>
+      <p class="step-desc">Teknisyenimiz ekipmanınızı yerinde inceleyerek arızayı tespit eder.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle">3</div>
+      <div class="step-title">Fiyat Onayı</div>
+      <p class="step-desc">Maliyet tahmini sunulur; onayınızın ardından onarıma başlanır.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle">4</div>
+      <div class="step-title">Onarım</div>
+      <p class="step-desc">Gerekli parçalar temin edilerek ekipmanınız çalışır hale getirilir.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle">5</div>
+      <div class="step-title">Test & Teslim</div>
+      <p class="step-desc">Onarım sonrası ekipman test edilir, servis raporu ve garanti belgesi teslim edilir.</p>
+    </div>
+  </div>
+</section>
+
+<!-- İLETİŞİM -->
+<section id="iletisim">
+  <div class="section-label">— Bize Ulaşın</div>
+  <h2 class="section-title">Servis <span>Talebi</span></h2>
+  <div class="divider"></div>
+  <div class="contact-wrap">
+    <div class="contact-info-block">
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Telefon / WhatsApp</div>
+          <div class="contact-value">+90 5XX XXX XX XX</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-label">E-Posta</div>
+          <div class="contact-value">info@torqteknik.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Çalışma Saatleri</div>
+          <div class="contact-value">Pazartesi – Cumartesi<br>08:00 – 18:00</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Hizmet Bölgesi</div>
+          <div class="contact-value">Bursa ve çevre iller</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <input class="form-input" type="text" placeholder="Adınız Soyadınız">
+        <input class="form-input" type="tel" placeholder="Telefon Numaranız">
+      </div>
+      <input class="form-input" type="text" placeholder="İşletme Adı (İsteğe Bağlı)">
+      <input class="form-input" type="text" placeholder="Ekipman Markası & Modeli">
+      <textarea class="form-textarea" placeholder="Arıza/Sorun Açıklaması..."></textarea>
+      <button class="form-submit">📤 Servis Talebi Gönder</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">TOR<span>Q</span> TEKNİK</div>
+  <div class="footer-copy">© 2024 TORQ Teknik – Endüstriyel Mutfak Servisi. Tüm hakları saklıdır.</div>
+  <a href="tel:+905XXXXXXXXX" class="footer-phone">📞 Hemen Ara</a>
+</footer>
+
+<!-- FLOATING CTA -->
+<a href="tel:+905XXXXXXXXX" class="float-cta">📞 Servis Çağır</a>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .why-card, .step, .brand-chip, .contact-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity .55s ease, transform .55s ease';
+    observer.observe(el);
+  });
+
+  // Form submit
+  document.querySelector('.form-submit').addEventListener('click', () => {
+    alert('Servis talebiniz alınmıştır. En kısa sürede sizinle iletişime geçeceğiz.');
+  });
+</script>
+</body>
+</html>
